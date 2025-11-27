@@ -1,0 +1,318 @@
+.result-component {
+  margin-top: 10px;
+}
+
+.result-component h4 {
+  margin: 0 0 15px 0;
+  color: #2d3748;
+  font-size: 16px;
+}
+
+.result-component h5 {
+  margin: 15px 0 10px 0;
+  color: #4a5568;
+  font-size: 15px;
+}
+
+.result-empty {
+  padding: 20px;
+  text-align: center;
+  color: #718096;
+  font-style: italic;
+}
+
+/* Menu Cards */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.menu-card {
+  background: #f7fafc;
+  border-radius: 10px;
+  padding: 15px;
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.menu-header h5 {
+  margin: 0;
+  color: #2d3748;
+  font-size: 16px;
+  flex: 1;
+}
+
+.menu-category {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.menu-details {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.menu-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+.menu-info svg {
+  color: #667eea;
+}
+
+.menu-description {
+  color: #718096;
+  font-size: 13px;
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+.menu-ingredients {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #718096;
+  font-size: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Generated Menu */
+.generated-info {
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.generated-info p {
+  margin: 6px 0;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+/* Calorie Results */
+.calorie-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.calorie-card {
+  background: #f7fafc;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.calorie-card svg {
+  color: #667eea;
+  flex-shrink: 0;
+}
+
+.calorie-card .label {
+  display: block;
+  font-size: 12px;
+  color: #718096;
+  margin-bottom: 4px;
+}
+
+.calorie-card .value {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* Exercise Recommendations */
+.exercise-recommendations {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.exercise-card {
+  background: #f0fff4;
+  border-radius: 10px;
+  padding: 15px;
+  border: 1px solid #c6f6d5;
+}
+
+.exercise-card h6 {
+  margin: 0 0 10px 0;
+  color: #22543d;
+  font-size: 15px;
+}
+
+.exercise-details {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 8px;
+}
+
+.exercise-info {
+  flex: 1;
+}
+
+.exercise-info .label {
+  display: block;
+  font-size: 11px;
+  color: #38a169;
+  margin-bottom: 2px;
+}
+
+.exercise-info .value {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #22543d;
+}
+
+.exercise-description {
+  margin: 8px 0 0 0;
+  color: #2f855a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Recommendation */
+.recommendation-info {
+  background: #fef5e7;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #f9e79f;
+}
+
+.recommendation-info p {
+  margin: 6px 0;
+  color: #7d6608;
+  font-size: 14px;
+}
+
+/* Statistics */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  background: #f7fafc;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #718096;
+  margin-bottom: 6px;
+  text-transform: capitalize;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #667eea;
+}
+
+/* Error and Success */
+.result-component.error {
+  background: #fff5f5;
+  border-radius: 10px;
+  padding: 15px;
+  border: 1px solid #feb2b2;
+}
+
+.result-component.error h4 {
+  color: #c53030;
+}
+
+.result-component.error p {
+  color: #742a2a;
+  margin: 5px 0;
+}
+
+.result-component.success {
+  background: #f0fff4;
+  border-radius: 10px;
+  padding: 15px;
+  border: 1px solid #9ae6b4;
+}
+
+.result-component.success h4 {
+  color: #22543d;
+}
+
+.result-component.success p {
+  color: #276749;
+  margin: 5px 0;
+}
+
+.timestamp {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  color: #718096;
+  font-size: 12px;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .calorie-summary {
+    grid-template-columns: 1fr;
+  }
+  
+  .exercise-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
