@@ -238,12 +238,57 @@ function App() {
     addMessage('Sedang menghasilkan menu dengan AI... Mohon tunggu.', 'bot');
     try {
       const response = await menuAPI.autoGenerateMenu(data);
+      console.log('Generate Menu Response:', response);
+      console.log('Response data:', response.data);
+      
       const result = response.data.data;
+      console.log('Result:', result);
+      
+      if (!result) {
+        addMessage('', 'bot', <ErrorResult error="Tidak ada data hasil generate" />);
+        return;
+      }
+      
+      // Check if menus exist
+      if (!result.menus || result.menus.length === 0) {
+        addMessage('', 'bot', (
+          <>
+            <GeneratedMenuResult result={result} />
+            <ErrorResult error="Menu berhasil digenerate tapi tidak ada data menu yang dikembalikan" />
+          </>
+        ));
+        return;
+      }
+      
       addMessage('', 'bot', <GeneratedMenuResult result={result} />);
     } catch (error) {
-      addMessage('', 'bot', (
-        <ErrorResult error={error.response?.data?.error || 'Gagal generate menu'} />
-      ));
+      console.error('=== GENERATE MENU ERROR DETAILS ===');
+      console.error('Error object:', error);
+      console.error('Error message:', error.message);
+      console.error('Error response:', error.response);
+      console.error('Response status:', error.response?.status);
+      console.error('Response data:', error.response?.data);
+      console.error('Response error:', error.response?.data?.error);
+      console.error('Response message:', error.response?.data?.message);
+      
+      // Extract detailed error message
+      let errorMsg = 'Gagal generate menu';
+      if (error.response?.data?.error) {
+        if (typeof error.response.data.error === 'string') {
+          errorMsg = error.response.data.error;
+        } else if (error.response.data.error.message) {
+          errorMsg = error.response.data.error.message;
+          if (error.response.data.error.details) {
+            console.error('Error details:', error.response.data.error.details);
+          }
+        }
+      } else if (error.response?.data?.message) {
+        errorMsg = error.response.data.message;
+      } else if (error.message) {
+        errorMsg = error.message;
+      }
+      
+      addMessage('', 'bot', <ErrorResult error={errorMsg} />);
     } finally {
       setIsLoading(false);
       addMessage('', 'bot', <ActionButtons onAction={handleAction} />);

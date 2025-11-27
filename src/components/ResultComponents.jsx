@@ -7,37 +7,51 @@ export const MenuList = ({ menus }) => {
     return <div className="result-empty">Tidak ada menu ditemukan.</div>;
   }
 
+  console.log('MenuList - menus:', menus);
+
   return (
     <div className="result-component">
       <h4>📋 Daftar Menu ({menus.length})</h4>
       <div className="menu-grid">
-        {menus.map((menu, index) => (
-          <div key={menu.menu_id || index} className="menu-card">
-            <div className="menu-header">
-              <h5>{menu.name}</h5>
-              <span className="menu-category">{menu.category}</span>
+        {menus.map((menu, index) => {
+          // Handle ingredients - could be array or string
+          let ingredientsDisplay = '';
+          if (menu.ingredients) {
+            if (Array.isArray(menu.ingredients)) {
+              ingredientsDisplay = menu.ingredients.join(', ');
+            } else {
+              ingredientsDisplay = menu.ingredients;
+            }
+          }
+
+          return (
+            <div key={menu.menu_id || menu.id || index} className="menu-card">
+              <div className="menu-header">
+                <h5>{menu.name}</h5>
+                <span className="menu-category">{menu.category}</span>
+              </div>
+              <div className="menu-details">
+                <div className="menu-info">
+                  <DollarSign size={16} />
+                  <span>Rp {menu.price?.toLocaleString('id-ID') || 'N/A'}</span>
+                </div>
+                <div className="menu-info">
+                  <Flame size={16} />
+                  <span>{menu.calories || 0} kcal</span>
+                </div>
+              </div>
+              {menu.description && (
+                <p className="menu-description">{menu.description}</p>
+              )}
+              {ingredientsDisplay && (
+                <div className="menu-ingredients">
+                  <Tag size={14} />
+                  <span>{ingredientsDisplay}</span>
+                </div>
+              )}
             </div>
-            <div className="menu-details">
-              <div className="menu-info">
-                <DollarSign size={16} />
-                <span>Rp {menu.price?.toLocaleString('id-ID') || 'N/A'}</span>
-              </div>
-              <div className="menu-info">
-                <Flame size={16} />
-                <span>{menu.calories || 0} kcal</span>
-              </div>
-            </div>
-            {menu.description && (
-              <p className="menu-description">{menu.description}</p>
-            )}
-            {menu.ingredients && (
-              <div className="menu-ingredients">
-                <Tag size={14} />
-                <span>{menu.ingredients}</span>
-              </div>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
@@ -46,18 +60,27 @@ export const MenuList = ({ menus }) => {
 export const GeneratedMenuResult = ({ result }) => {
   if (!result) return null;
 
+  console.log('GeneratedMenuResult - result:', result);
+
   return (
     <div className="result-component">
       <h4>✨ Menu Berhasil Digenerate!</h4>
       <div className="generated-info">
-        <p><strong>Prompt:</strong> {result.prompt}</p>
-        <p><strong>Jumlah:</strong> {result.count} menu</p>
+        <p><strong>Prompt:</strong> {result.prompt || 'N/A'}</p>
+        <p><strong>Jumlah:</strong> {result.count || 0} menu</p>
         {result.generated_at && (
           <p><strong>Waktu:</strong> {new Date(result.generated_at).toLocaleString('id-ID')}</p>
         )}
       </div>
-      {result.menus && result.menus.length > 0 && (
-        <MenuList menus={result.menus} />
+      {result.menus && result.menus.length > 0 ? (
+        <>
+          <h5 style={{ marginTop: '15px', color: '#4a5568' }}>Menu yang Digenerate:</h5>
+          <MenuList menus={result.menus} />
+        </>
+      ) : (
+        <div className="result-empty" style={{ marginTop: '10px' }}>
+          ⚠️ Tidak ada menu yang digenerate. Coba dengan prompt yang berbeda.
+        </div>
       )}
     </div>
   );
