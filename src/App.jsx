@@ -316,13 +316,30 @@ function App() {
     setIsLoading(true);
     addMessage('Mencari rekomendasi menu untuk Anda...', 'bot');
     try {
+      console.log('=== GET RECOMMENDATIONS DEBUG ===');
+      console.log('Request data:', JSON.stringify(data, null, 2));
+      
       const response = await menuAPI.getRecommendations(data);
+      
+      console.log('Response:', response);
+      console.log('Response data:', response.data);
+      
       const result = response.data.data;
       addMessage('', 'bot', <RecommendationResult result={result} />);
     } catch (error) {
-      addMessage('', 'bot', (
-        <ErrorResult error={error.response?.data?.error || 'Gagal mendapatkan rekomendasi'} />
-      ));
+      console.error('=== GET RECOMMENDATIONS ERROR ===');
+      console.error('Error:', error);
+      console.error('Error response:', error.response);
+      console.error('Error response data:', error.response?.data);
+      console.error('Error message:', error.response?.data?.message);
+      console.error('Error details:', error.response?.data?.error);
+      
+      const errorMsg = error.response?.data?.message || 
+                       error.response?.data?.error || 
+                       error.message ||
+                       'Gagal mendapatkan rekomendasi';
+      
+      addMessage('', 'bot', <ErrorResult error={errorMsg} />);
     } finally {
       setIsLoading(false);
       addMessage('', 'bot', <ActionButtons onAction={handleAction} />);
