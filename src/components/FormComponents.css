@@ -13,6 +13,21 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
+.form-hint {
+  color: #718096;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.form-component > .form-hint {
+  margin: -10px 0 15px 0;
+  padding: 10px;
+  background: #f7fafc;
+  border-radius: 6px;
+  border-left: 3px solid #667eea;
+}
+
 .form-group {
   margin-bottom: 16px;
 }

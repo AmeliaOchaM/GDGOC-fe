@@ -191,19 +191,29 @@ export const AutoGenerateForm = ({ onSubmit, onCancel }) => {
 export const CalorieCalculationForm = ({ onSubmit, onCancel }) => {
   const [formData, setFormData] = useState({
     food_items: '',
-    total_calories: '',
-    user_weight: '',
-    target_time: '',
   });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit({
-      food_items: formData.food_items,
-      total_calories: parseFloat(formData.total_calories),
-      user_weight: parseFloat(formData.user_weight),
-      target_time: parseInt(formData.target_time),
-    });
+    
+    // Parse food items string into array of menu item names
+    const foodNames = formData.food_items
+      .split(',')
+      .map(item => item.trim())
+      .filter(item => item.length > 0);
+    
+    if (foodNames.length === 0) {
+      alert('Mohon masukkan minimal 1 makanan');
+      return;
+    }
+    
+    // Convert to menu_items format expected by backend
+    const menu_items = foodNames.map(name => ({
+      name: name,
+      quantity: 1
+    }));
+    
+    onSubmit({ menu_items });
   };
 
   const handleChange = (e) => {
@@ -213,6 +223,10 @@ export const CalorieCalculationForm = ({ onSubmit, onCancel }) => {
   return (
     <div className="form-component">
       <h3>🔥 Hitung Kalori & Olahraga</h3>
+      <p className="form-hint">
+        Masukkan nama makanan yang ada di database, pisahkan dengan koma.
+        Sistem akan mencari kalori dari database dan memberikan rekomendasi olahraga.
+      </p>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label>Makanan yang Dikonsumsi *</label>
@@ -221,55 +235,16 @@ export const CalorieCalculationForm = ({ onSubmit, onCancel }) => {
             value={formData.food_items}
             onChange={handleChange}
             required
-            rows="3"
-            placeholder="Contoh: Nasi Goreng, Es Teh Manis, Tempe Goreng"
+            rows="4"
+            placeholder="Contoh: Nasi Goreng Spesial, Es Teh Manis, Tempe Goreng&#10;(Pisahkan dengan koma)"
           />
-        </div>
-        
-        <div className="form-group">
-          <label>Total Kalori (kcal) *</label>
-          <input
-            type="number"
-            name="total_calories"
-            value={formData.total_calories}
-            onChange={handleChange}
-            required
-            min="0"
-            placeholder="750"
-          />
-        </div>
-        
-        <div className="form-row">
-          <div className="form-group">
-            <label>Berat Badan (kg) *</label>
-            <input
-              type="number"
-              name="user_weight"
-              value={formData.user_weight}
-              onChange={handleChange}
-              required
-              min="0"
-              step="0.1"
-              placeholder="70"
-            />
-          </div>
-          
-          <div className="form-group">
-            <label>Target Waktu (menit) *</label>
-            <input
-              type="number"
-              name="target_time"
-              value={formData.target_time}
-              onChange={handleChange}
-              required
-              min="0"
-              placeholder="60"
-            />
-          </div>
+          <small className="form-hint">
+            💡 Tips: Gunakan nama menu yang sudah ada di database
+          </small>
         </div>
         
         <div className="form-actions">
-          <button type="button" className="btn-cancel" onClick={onCancel}>
+          <button type="button" onClick={onCancel} className="btn-cancel">
             Batal
           </button>
           <button type="submit" className="btn-submit">
