@@ -126,25 +126,54 @@ export const CalorieResult = ({ result }) => {
       {result.exercise_recommendations && result.exercise_recommendations.length > 0 && (
         <div className="exercise-recommendations">
           <h5>💪 Rekomendasi Olahraga</h5>
+          <p className="exercise-intro">
+            Berikut adalah rekomendasi olahraga untuk membakar kalori yang Anda konsumsi:
+          </p>
           <div className="exercise-grid">
-            {result.exercise_recommendations.map((exercise, index) => (
-              <div key={index} className="exercise-card">
-                <h6>{exercise.exercise}</h6>
-                <div className="exercise-details">
-                  <div className="exercise-info">
-                    <span className="label">Durasi</span>
-                    <span className="value">{exercise.duration} menit</span>
+            {result.exercise_recommendations.map((exercise, index) => {
+              console.log('Exercise data:', exercise);
+              
+              // Support multiple field name variations
+              const exerciseName = exercise.exercise || exercise.name || 'Unknown Exercise';
+              const duration = exercise.duration || exercise.duration_minutes || 0;
+              const caloriesBurned = exercise.calories_burned || exercise.calories || 0;
+              const intensity = exercise.intensity || 'moderate';
+              const description = exercise.description || exercise.tips || '';
+              
+              return (
+                <div key={index} className="exercise-card">
+                  <div className="exercise-header">
+                    <h6>{exerciseName}</h6>
+                    <span className={`intensity-badge ${intensity}`}>
+                      {intensity === 'low' ? '🟢 Ringan' : 
+                       intensity === 'high' ? '🔴 Berat' : 
+                       '🟡 Sedang'}
+                    </span>
                   </div>
-                  <div className="exercise-info">
-                    <span className="label">Kalori Terbakar</span>
-                    <span className="value">{exercise.calories_burned} kcal</span>
+                  
+                  <div className="exercise-stats">
+                    <div className="stat-item">
+                      <div className="stat-icon">⏱️</div>
+                      <div className="stat-content">
+                        <span className="stat-label">Durasi</span>
+                        <span className="stat-value">{duration} menit</span>
+                      </div>
+                    </div>
+                    <div className="stat-item">
+                      <div className="stat-icon">🔥</div>
+                      <div className="stat-content">
+                        <span className="stat-label">Kalori Terbakar</span>
+                        <span className="stat-value">{caloriesBurned} kcal</span>
+                      </div>
+                    </div>
                   </div>
+                  
+                  {description && (
+                    <p className="exercise-description">{description}</p>
+                  )}
                 </div>
-                {exercise.description && (
-                  <p className="exercise-description">{exercise.description}</p>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
