@@ -5,9 +5,7 @@ import {
   Search, 
   Sparkles, 
   Calculator, 
-  Lightbulb,
-  BarChart3,
-  History
+  Lightbulb
 } from 'lucide-react';
 import './ActionButtons.css';
 
@@ -19,8 +17,6 @@ const ActionButtons = ({ onAction }) => {
     { id: 'generate', label: 'Generate AI', icon: Sparkles, color: '#9f7aea' },
     { id: 'calculate', label: 'Hitung Kalori', icon: Calculator, color: '#ed64a6' },
     { id: 'recommend', label: 'Rekomendasi', icon: Lightbulb, color: '#ecc94b' },
-    { id: 'stats-menu', label: 'Statistik Menu', icon: BarChart3, color: '#4299e1' },
-    { id: 'history', label: 'Riwayat', icon: History, color: '#718096' },
   ];
 
   return (

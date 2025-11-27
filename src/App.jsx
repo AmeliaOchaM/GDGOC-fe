@@ -13,7 +13,6 @@ import {
   GeneratedMenuResult,
   CalorieResult,
   RecommendationResult,
-  StatisticsResult,
   ErrorResult,
   SuccessResult,
 } from './components/ResultComponents';
@@ -97,16 +96,6 @@ function App() {
         );
         break;
 
-      case 'stats-menu':
-        addMessage('Lihat statistik menu', 'user');
-        await fetchGeneratedMenuStats();
-        return;
-
-      case 'history':
-        addMessage('Lihat riwayat', 'user');
-        await fetchHistory();
-        return;
-
       default:
         addMessage('Fitur belum tersedia', 'bot');
         return;
@@ -164,10 +153,6 @@ function App() {
           onCancel={() => addMessage('Batal mendapatkan rekomendasi', 'bot')}
         />
       ));
-    } else if (lowerText.includes('statistik') || lowerText.includes('stats')) {
-      await fetchGeneratedMenuStats();
-    } else if (lowerText.includes('riwayat') || lowerText.includes('history')) {
-      await fetchHistory();
     } else {
       addMessage(
         'Maaf, saya tidak mengerti permintaan Anda. Silakan pilih salah satu aksi di bawah ini:',
@@ -349,60 +334,6 @@ function App() {
                        'Gagal mendapatkan rekomendasi';
       
       addMessage('', 'bot', <ErrorResult error={errorMsg} />);
-    } finally {
-      setIsLoading(false);
-      addMessage('', 'bot', <ActionButtons onAction={handleAction} />);
-    }
-  };
-
-  const fetchGeneratedMenuStats = async () => {
-    setIsLoading(true);
-    try {
-      const response = await generatedMenuAPI.getStatistics();
-      const stats = response.data.data;
-      addMessage('', 'bot', <StatisticsResult stats={stats} type="Generated Menu" />);
-    } catch (error) {
-      addMessage('', 'bot', (
-        <ErrorResult error={error.response?.data?.error || 'Gagal mengambil statistik'} />
-      ));
-    } finally {
-      setIsLoading(false);
-      addMessage('', 'bot', <ActionButtons onAction={handleAction} />);
-    }
-  };
-
-  const fetchHistory = async () => {
-    setIsLoading(true);
-    try {
-      const [calorieRes, generatedRes] = await Promise.all([
-        calorieAPI.getAllCalculations({ per_page: 5 }),
-        generatedMenuAPI.getRecentGenerations(),
-      ]);
-
-      const calorieHistory = calorieRes.data.data || [];
-      const generatedHistory = generatedRes.data.data || [];
-
-      addMessage('📊 Riwayat Perhitungan Kalori', 'bot');
-      if (calorieHistory.length > 0) {
-        calorieHistory.forEach((item) => {
-          addMessage('', 'bot', <CalorieResult result={item} />);
-        });
-      } else {
-        addMessage('Belum ada riwayat perhitungan kalori', 'bot');
-      }
-
-      addMessage('✨ Riwayat Generate Menu', 'bot');
-      if (generatedHistory.length > 0) {
-        generatedHistory.forEach((item) => {
-          addMessage('', 'bot', <GeneratedMenuResult result={item} />);
-        });
-      } else {
-        addMessage('Belum ada riwayat generate menu', 'bot');
-      }
-    } catch (error) {
-      addMessage('', 'bot', (
-        <ErrorResult error={error.response?.data?.error || 'Gagal mengambil riwayat'} />
-      ));
     } finally {
       setIsLoading(false);
       addMessage('', 'bot', <ActionButtons onAction={handleAction} />);
