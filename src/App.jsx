@@ -323,9 +323,18 @@ function App() {
       
       console.log('Response:', response);
       console.log('Response data:', response.data);
+      console.log('Response data type:', typeof response.data);
+      console.log('Response data.data:', response.data?.data);
+      console.log('Response data keys:', Object.keys(response.data || {}));
       
-      const result = response.data.data;
-      addMessage('', 'bot', <RecommendationResult result={result} />);
+      const result = response.data.data || response.data;
+      console.log('Result to display:', result);
+      
+      if (!result || Object.keys(result).length === 0) {
+        addMessage('', 'bot', <ErrorResult error="Backend mengembalikan data kosong" />);
+      } else {
+        addMessage('', 'bot', <RecommendationResult result={result} />);
+      }
     } catch (error) {
       console.error('=== GET RECOMMENDATIONS ERROR ===');
       console.error('Error:', error);

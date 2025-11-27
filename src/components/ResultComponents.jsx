@@ -190,18 +190,107 @@ export const CalorieResult = ({ result }) => {
 export const RecommendationResult = ({ result }) => {
   if (!result) return null;
 
+  const { recommendations, total_price, total_calories, summary } = result;
+
   return (
     <div className="result-component">
       <h4>💡 Rekomendasi Menu Untuk Anda</h4>
-      {result.preferences && (
-        <div className="recommendation-info">
-          <p><strong>Preferensi Anda:</strong> {result.preferences}</p>
+      
+      {summary && (
+        <div className="recommendation-summary">
+          <p>{summary}</p>
         </div>
       )}
-      {result.recommendations && result.recommendations.length > 0 ? (
-        <MenuList menus={result.recommendations} />
-      ) : (
-        <div className="result-empty">Tidak ada rekomendasi yang sesuai.</div>
+      
+      {recommendations && (
+        <>
+          {/* Main Course */}
+          {recommendations.main_course && (
+            <div className="recommendation-section">
+              <h5>🍽️ Makanan Utama</h5>
+              <div className="menu-card">
+                <div className="menu-header">
+                  <h6>{recommendations.main_course.name}</h6>
+                  <span className="category-badge">{recommendations.main_course.category}</span>
+                </div>
+                <div className="menu-details">
+                  <span className="menu-price">Rp {recommendations.main_course.price?.toLocaleString('id-ID')}</span>
+                  <span className="menu-calories">{recommendations.main_course.calories} kcal</span>
+                </div>
+                {recommendations.main_course.description && (
+                  <p className="menu-description">{recommendations.main_course.description}</p>
+                )}
+                {recommendations.main_course.reason && (
+                  <div className="recommendation-reason">
+                    <strong>Alasan:</strong> {recommendations.main_course.reason}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+          
+          {/* Beverage */}
+          {recommendations.beverage && (
+            <div className="recommendation-section">
+              <h5>🥤 Minuman</h5>
+              <div className="menu-card">
+                <div className="menu-header">
+                  <h6>{recommendations.beverage.name}</h6>
+                  <span className="category-badge">{recommendations.beverage.category}</span>
+                </div>
+                <div className="menu-details">
+                  <span className="menu-price">Rp {recommendations.beverage.price?.toLocaleString('id-ID')}</span>
+                  <span className="menu-calories">{recommendations.beverage.calories} kcal</span>
+                </div>
+                {recommendations.beverage.description && (
+                  <p className="menu-description">{recommendations.beverage.description}</p>
+                )}
+                {recommendations.beverage.reason && (
+                  <div className="recommendation-reason">
+                    <strong>Alasan:</strong> {recommendations.beverage.reason}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+          
+          {/* Dessert */}
+          {recommendations.dessert && (
+            <div className="recommendation-section">
+              <h5>🍰 Dessert</h5>
+              <div className="menu-card">
+                <div className="menu-header">
+                  <h6>{recommendations.dessert.name}</h6>
+                  <span className="category-badge">{recommendations.dessert.category}</span>
+                </div>
+                <div className="menu-details">
+                  <span className="menu-price">Rp {recommendations.dessert.price?.toLocaleString('id-ID')}</span>
+                  <span className="menu-calories">{recommendations.dessert.calories} kcal</span>
+                </div>
+                {recommendations.dessert.description && (
+                  <p className="menu-description">{recommendations.dessert.description}</p>
+                )}
+                {recommendations.dessert.reason && (
+                  <div className="recommendation-reason">
+                    <strong>Alasan:</strong> {recommendations.dessert.reason}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+          
+          {/* Total Summary */}
+          <div className="recommendation-total">
+            <div className="total-item">
+              <span className="total-label">Total Harga:</span>
+              <span className="total-value">Rp {total_price?.toLocaleString('id-ID')}</span>
+            </div>
+            <div className="total-item">
+              <span className="total-label">Total Kalori:</span>
+              <span className="total-value">{total_calories?.toLocaleString('id-ID')} kcal</span>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );
